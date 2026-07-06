@@ -39,7 +39,7 @@ class HomeViewController: UIViewController, ImageScannerControllerDelegate {
             }
             
             present(cameraController, animated: true) {
-                if let window = UIApplication.shared.keyWindow {
+                if let window = DocumentScannerPlugin.keyWindow() {
                     window.addSubview(self.selectPhotoButton)
                     self.setupConstraints()
                 }
@@ -72,7 +72,7 @@ class HomeViewController: UIViewController, ImageScannerControllerDelegate {
     }
     
     @objc func selectPhoto() {
-        if let window = UIApplication.shared.keyWindow {
+        if let window = DocumentScannerPlugin.keyWindow() {
             window.rootViewController?.dismiss(animated: true, completion: nil)
             self.hideButtons()
             

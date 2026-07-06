@@ -1,3 +1,8 @@
+## 1.1.1
+* Fixed the iOS document scanner never opening on scene-based apps (`UISceneDelegateClassName` / `FlutterSceneDelegate`, common on Flutter 3.44+). The plugin now resolves the presenting `FlutterViewController` by walking `UIApplication.shared.connectedScenes` (recursing through navigation/tab/child/presented containers) instead of relying on `UIApplication.shared.delegate.window`, which is `nil` under the scene lifecycle.
+* The gallery picker and gallery-toggle button no longer depend on the deprecated `UIApplication.shared.keyWindow`; they use a scene-aware key-window lookup.
+* When no `FlutterViewController` can be resolved, `getPictures`/`getPicturesFromGallery` now return a `FlutterError` instead of silently never completing (previously the Dart `await` would hang forever).
+
 ## 1.1.0
 * Added Swift Package Manager (SPM) support for iOS; the plugin no longer triggers Flutter's "does not support Swift Package Manager" warning.
 * Restructured the iOS plugin into the Swift Package layout, shared by both CocoaPods and SPM (no duplicated sources). CocoaPods remains fully supported.
